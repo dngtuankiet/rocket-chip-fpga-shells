@@ -65,7 +65,15 @@ abstract class XilinxShell()(implicit p: Parameters) extends IOShell
       |if [file exist $extra_constr] {
       |  add_files -fileset [current_fileset -constrset] [string replace $shell_vivado_tcl $shell_vivado_idx 999 ".extra.shell.xdc"]
       |}
+      |### Custom XDC ####
+      |# Get the TCL location
+      |set shell_vivado_tcl [file normalize [info script]]
+      |# Now, get the folder where is located
+      |set shell_vivado_dir [file dirname $shell_vivado_tcl]
+      |# Now, add those xdc files here. This allows all the xdc files to be added as long as they are in the same path as this tcl.
+      |add_files -quiet -norecurse -fileset [current_fileset -constrset] [lsort [glob -directory $shell_vivado_dir -nocomplain {*.xdc}]]
       |""".stripMargin)
+
 
     //Including the extra .xdc file in this way is a bit of a hack since ElaborationArtefacts can't append, and this tcl will only read specific
     // files. The long term solution is to make an overlay that does nothing but include .xdc constraints
