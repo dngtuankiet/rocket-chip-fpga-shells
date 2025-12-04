@@ -34,11 +34,11 @@ class SDIOKR260PlacedOverlay(val shell: KR260ShellBasicOverlays, name: String, v
 {
   shell { InModuleBody {
     val packagePinsWithPackageIOs = Seq(
-      ("D11", IOPin(io.spi_clk)),
-      ("D10", IOPin(io.spi_cs)),
-      ("B10", IOPin(io.spi_dat(0))),
-      ("E10", IOPin(io.spi_dat(1))),
-      ("C11", IOPin(io.spi_dat(2))),
+      ("C11", IOPin(io.spi_clk)),
+      ("E10", IOPin(io.spi_cs)),
+      ("D10", IOPin(io.spi_dat(0))),
+      ("B10", IOPin(io.spi_dat(1))),
+      ("B11", IOPin(io.spi_dat(2))),
       ("H12", IOPin(io.spi_dat(3)))
     )
 
@@ -63,8 +63,8 @@ class UARTKR260PlacedOverlay(val shell: KR260ShellBasicOverlays, name: String, v
 {
   shell { InModuleBody {
     val packagePinsWithPackageIOs = Seq(
-      ("J17", IOPin(io.rxd)),
-      ("K17", IOPin(io.txd))
+      ("F12", IOPin(io.rxd)),
+      ("G10", IOPin(io.txd))
     )
 
     packagePinsWithPackageIOs.foreach { case (pin, io) => {
@@ -135,7 +135,7 @@ class JTAGDebugKR260PlacedOverlay(val shell: KR260ShellBasicOverlays, name: Stri
 
     packagePinsWithPackageIOs.foreach { case (pin, io) => {
       shell.xdc.addPackagePin(io, pin)
-      shell.xdc.addIOStandard(io, "LVCMOS18")
+      shell.xdc.addIOStandard(io, "LVCMOS33")
       shell.xdc.addPullup(io)
     } }
   } }
@@ -179,7 +179,7 @@ class KR260Shell()(implicit p: Parameters) extends KR260ShellBasicOverlays
     // Pin assignment: AH12 (PMOD connector pin)
     // To change the pin, modify the addPackagePin line below
     val reset = IO(Input(Bool()))
-    xdc.addPackagePin(reset, "AH12")
+    xdc.addPackagePin(reset, "AF11")
     xdc.addIOStandard(reset, "LVCMOS33")
     xdc.addPullup(reset) // Add pull-up so reset is inactive (high) by default
 
